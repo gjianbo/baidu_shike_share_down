@@ -26,6 +26,7 @@ internal data class MediaLink(val site: Site, val url: String) {
         private val bilibili = Regex("""/video/(BV[a-zA-Z0-9]{10}|av\d{1,15})""")
         private val x = Regex("""/(?:[a-zA-Z0-9_]+|i/web)/status/(\d{5,25})(?:/.*)?""")
         private val douyin = Regex("""/video/(\d{8,25})""")
+        private val douyinShare = Regex("""/share/video/(\d{8,25})""")
         private val shortBilibili = Regex("""/[a-zA-Z0-9]{4,32}""")
         private val shortDouyin = Regex("""/[a-zA-Z0-9_-]{4,40}""")
 
@@ -71,6 +72,10 @@ internal data class MediaLink(val site: Site, val url: String) {
                     MediaLink(Site.DOUYIN, "https://www.douyin.com/video/$id/")
                 }
                 "v.douyin.com" -> if (shortDouyin.matches(path)) MediaLink(Site.DOUYIN, "https://$host$path/") else null
+                "www.iesdouyin.com" -> {
+                    val id = douyinShare.matchEntire(path)?.groupValues?.get(1) ?: return null
+                    MediaLink(Site.DOUYIN, "https://www.douyin.com/video/$id/")
+                }
                 "weibo.com", "www.weibo.com", "m.weibo.cn" -> {
                     if (!weiboPost.matches(path) && !weiboVideo.matches(path)) return null
                     MediaLink(Site.WEIBO, "https://$host$path")

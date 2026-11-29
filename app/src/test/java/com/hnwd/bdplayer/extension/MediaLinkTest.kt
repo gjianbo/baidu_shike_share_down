@@ -5,6 +5,12 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class MediaLinkTest {
+    @Test fun normalizesDouyinMobileSharePage() {
+        val expected = MediaLink(Site.DOUYIN, "https://www.douyin.com/video/7175710024721780003/")
+        assertEquals(expected, MediaLink.parse("https://www.iesdouyin.com/share/video/7175710024721780003/"))
+        assertNull(MediaLink.parse("https://www.iesdouyin.com.example.com/share/video/7175710024721780003/"))
+    }
+
     @Test fun normalizesYouTubeShortsAndShortLinksToOneVideo() {
         val expected = MediaLink(Site.YOUTUBE, "https://www.youtube.com/watch?v=jNQXAC9IVRw")
         assertEquals(expected, MediaLink.fromShare("分享 https://youtu.be/jNQXAC9IVRw?si=tracking"))
